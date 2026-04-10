@@ -19,36 +19,39 @@
             <div class="buttons-container col-12 col-md-4 mb-4 mb-md-0">
                 <div class="button-display mb-2">
                     <button id="btnSuperCola"></button>
-                    <p class="ms-2 mb-0">Super Cola</p>
+                    <p class="ms-2 mb-0">Super Cola: $6.00</p>
                 </div>
                 <div class="button-display mb-2">
                     <button id="btnLaranjone"></button>
-                    <p class="ms-2 mb-0">Laranjone</p>
+                    <p class="ms-2 mb-0">Laranjone: $5.50</p>
                 </div>
                 <div class="button-display mb-2">
                     <button id="btnSuperColaCereja"></button>
-                    <p class="ms-2 mb-0">Super Cola Cereja</p>
+                    <p class="ms-2 mb-0">Super Cola Cereja: $6.25</p>
                 </div>
                 <div class="button-display mb-2">
                     <button id="btnAgua"></button>
-                    <p class="ms-2 mb-0">Água</p>
+                    <p class="ms-2 mb-0">Água: $2.00</p>
                 </div>
                 <div class="button-display mb-2">
                     <button id="btnAguaComGas"></button>
-                    <p class="ms-2 mb-0">Água com Gás</p>
+                    <p class="ms-2 mb-0">Água com Gás: $2.25</p>
                 </div>
             </div>
 
             <div class="machine-display d-flex flex-md-column col-md-4 mb-4 mb-md-0">
-                <p class="as-2 mb-0" id="saldo">Saldo: 0.00$</p>
+                <p class="as-2 mb-0 fw-bold" id="saldo">Saldo: 0.00$</p>
+                <div class="d-flex flex-md-column justify-content-center align-items-center mb-2" id="info-display">
+                </div>
                 <img src="vending-machine.avif" id="vending-machine" lass="img-fluid" alt="Vending Machine">
+                <div class="inventory-display d-flex"></div>
             </div>
 
             <div
                 class="coins col-12 col-md-4 d-flex flex-row flex-md-column justify-content-center align-items-center gap-3">
-                <div class="coin" id="moeda25" draggable="true">0.25$</div>
-                <div class="coin" id="moeda50" draggable="true">0.50$</div>
-                <div class="coin" id="moeda100" draggable="true">1.00$</div>
+                <div class="coin" id="moeda25" draggable="true">$0.25</div>
+                <div class="coin" id="moeda50" draggable="true">$0.50</div>
+                <div class="coin" id="moeda100" draggable="true">$1.00</div>
             </div>
 
         </div>

@@ -8,8 +8,22 @@ const btnLaranjone = document.getElementById('btnLaranjone')
 const btnSuperColaCereja = document.getElementById('btnSuperColaCereja')
 const btnAgua = document.getElementById('btnAgua')
 const btnAguaComGas = document.getElementById('btnAguaComGas')
+const infoDisplay = document.getElementById('info-display')
+const inventory = document.querySelector('.inventory-display')
 
 const url = 'https://api.jsonbin.io/v3/b/69d64173aaba882197d7779a';
+
+async function fetchData() {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error('Network response was not ok');
+    }
+    const data = await response.json();
+    return data.record.bebidas;
+}
+
+let listaRefris = []
+fetchData().then(data => listaRefris = data)
 
 let saldo = 0.00
 
@@ -34,29 +48,41 @@ async function comprarRefri(id) {
         'btnLaranjone': 'Laranjone',
         'btnSuperColaCereja': 'Super Cola Cereja',
         'btnAgua': 'Água',
-        'btnAguaComGas': 'Água Com Gás'
+        'btnAguaComGas': 'Água com Gás'
     }
 
-    const data = await fetch(url)
-    const json = await data.json()
+    nome = idMap[id]
+    const bebidaEscolhida = listaRefris.find(element => element.sabor === nome)
 
-    console.log(json)
+    if (saldo >= bebidaEscolhida.preco) {
+        saldo -= bebidaEscolhida.preco
+        saldoText.textContent = `Saldo: ${saldo.toFixed(2)}$`
+    } else {
+        const errorText = document.createElement('p');
+        errorText.textContent = "Saldo insuficiente!!!";
 
-
-    const listaRefris = json.record.bebidas
-
-    console.log(listaRefris)
-    console.log(listaRefris[0])
-
-
-    listaRefris.forEach(element => {
-        if (element.sabor === idMap[id]) {
-            if (saldo >= element.preco) {
-                saldo -= element.preco
-                saldoText.textContent = `Saldo: ${saldo.toFixed(2)}$`
-            }
+        while (infoDisplay.firstChild) {
+            infoDisplay.removeChild(infoDisplay.firstChild);
         }
-    });
+
+        infoDisplay.appendChild(errorText);
+        return;
+    }
+
+    const addedText = document.createElement('p');
+    addedText.textContent = `${nome} comprado!`
+
+    const trocoText = document.createElement('p');
+    trocoText.textContent = `Troco Devolvido: ${saldo.toFixed(2)}$`
+    saldo = 0.00
+    saldoText.textContent = `Saldo: ${saldo.toFixed(2)}$`
+
+    while (infoDisplay.firstChild) {
+        infoDisplay.removeChild(infoDisplay.firstChild);
+    }
+
+    infoDisplay.appendChild(addedText);
+    infoDisplay.appendChild(trocoText);
 }
 
 moeda25.addEventListener('dragstart', function (e) {
