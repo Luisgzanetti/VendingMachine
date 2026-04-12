@@ -70,7 +70,7 @@ async function comprarRefri(id) {
     }
 
     const addedText = document.createElement('p');
-    addedText.textContent = `${nome} comprado!`
+    addedText.textContent = `Refrigerante ${nome} liberado`
 
     const trocoText = document.createElement('p');
     trocoText.textContent = `Troco Devolvido: ${saldo.toFixed(2)}$`
