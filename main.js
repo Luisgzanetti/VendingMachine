@@ -40,7 +40,7 @@ function createButtons() {
 
         const btnText = document.createElement('p')
         btnText.classList.add("ms-3", "mb-0")
-        btnText.textContent = `${element.sabor}: $${element.preco}`
+        btnText.textContent = `${element.sabor}: $${element.preco.toFixed(2)}`
 
         btnDisplay.appendChild(btn)
         btnDisplay.appendChild(btnText)
