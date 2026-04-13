@@ -3,11 +3,7 @@ const moeda50 = document.getElementById('moeda50')
 const moeda100 = document.getElementById('moeda100')
 const vendingMachine = document.getElementById('vending-machine')
 const saldoText = document.getElementById('saldo')
-const btnSuperCola = document.getElementById('btnSuperCola')
-const btnLaranjone = document.getElementById('btnLaranjone')
-const btnSuperColaCereja = document.getElementById('btnSuperColaCereja')
-const btnAgua = document.getElementById('btnAgua')
-const btnAguaComGas = document.getElementById('btnAguaComGas')
+const btnContainer = document.getElementById('buttons-container')
 const infoDisplay = document.getElementById('info-display')
 const inventory = document.querySelector('.inventory-display')
 
@@ -23,7 +19,34 @@ async function fetchData() {
 }
 
 let listaRefris = []
-fetchData().then(data => listaRefris = data)
+fetchData().then(data => {
+    listaRefris = data;
+    createButtons();
+}).catch(error => {
+    console.error("Erro ao buscar as bebidas:", error);
+});
+
+function createButtons() {
+    btnContainer.innerHTML = ''
+
+    listaRefris.forEach(element => {
+        const btnDisplay = document.createElement('div')
+        btnDisplay.classList.add("button-display", "mb-2")
+
+        const btn = document.createElement('button')
+        btn.addEventListener('click', function () {
+            comprarRefri(element)
+        })
+
+        const btnText = document.createElement('p')
+        btnText.classList.add("ms-3", "mb-0")
+        btnText.textContent = `${element.sabor}: $${element.preco}`
+
+        btnDisplay.appendChild(btn)
+        btnDisplay.appendChild(btnText)
+        btnContainer.appendChild(btnDisplay)
+    })
+}
 
 let saldo = 0.00
 
@@ -39,24 +62,14 @@ function aumentarSaldo(id) {
             saldo += 1.00
             break
     }
-    saldoText.textContent = `Saldo: ${saldo.toFixed(2)}$`
+    saldoText.textContent = `Saldo: ${saldo.toFixed(2)} $`
 }
 
-async function comprarRefri(id) {
-    idMap = {
-        'btnSuperCola': 'Super Cola',
-        'btnLaranjone': 'Laranjone',
-        'btnSuperColaCereja': 'Super Cola Cereja',
-        'btnAgua': 'Água',
-        'btnAguaComGas': 'Água com Gás'
-    }
-
-    nome = idMap[id]
-    const bebidaEscolhida = listaRefris.find(element => element.sabor === nome)
+async function comprarRefri(bebidaEscolhida) {
 
     if (saldo >= bebidaEscolhida.preco) {
         saldo -= bebidaEscolhida.preco
-        saldoText.textContent = `Saldo: ${saldo.toFixed(2)}$`
+        saldoText.textContent = `Saldo: ${saldo.toFixed(2)} $`
     } else {
         const errorText = document.createElement('p');
         errorText.textContent = "Saldo insuficiente!!!";
@@ -70,12 +83,12 @@ async function comprarRefri(id) {
     }
 
     const addedText = document.createElement('p');
-    addedText.textContent = `Refrigerante ${nome} liberado`
+    addedText.textContent = `Refrigerante ${bebidaEscolhida.sabor} liberado`
 
     const trocoText = document.createElement('p');
-    trocoText.textContent = `Troco Devolvido: ${saldo.toFixed(2)}$`
+    trocoText.textContent = `Troco Devolvido: ${saldo.toFixed(2)} $`
     saldo = 0.00
-    saldoText.textContent = `Saldo: ${saldo.toFixed(2)}$`
+    saldoText.textContent = `Saldo: ${saldo.toFixed(2)} $`
 
     while (infoDisplay.firstChild) {
         infoDisplay.removeChild(infoDisplay.firstChild);
@@ -105,24 +118,4 @@ vendingMachine.addEventListener('drop', function (e) {
     e.preventDefault()
     const id = e.dataTransfer.getData('text/plain')
     aumentarSaldo(id)
-})
-
-btnSuperCola.addEventListener('click', function () {
-    comprarRefri(btnSuperCola.id)
-})
-
-btnLaranjone.addEventListener('click', function () {
-    comprarRefri(btnLaranjone.id)
-})
-
-btnSuperColaCereja.addEventListener('click', function () {
-    comprarRefri(btnSuperColaCereja.id)
-})
-
-btnAgua.addEventListener('click', function () {
-    comprarRefri(btnAgua.id)
-})
-
-btnAguaComGas.addEventListener('click', function () {
-    comprarRefri(btnAguaComGas.id)
 })
